@@ -15,11 +15,21 @@ cleanup_started = False
 
 def extract_video_info(url):
     ydl_opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "skip_download": True,
-        "noplaylist": True,
+    "quiet": True,
+    "no_warnings": True,
+    "skip_download": True,
+    "noplaylist": True,
+    "extract_flat": False,
+    "nocheckcertificate": True,
+    "geo_bypass": True,
+    "http_headers": {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/137.0.0.0 Safari/537.36"
+        )
     }
+}
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         raw = ydl.extract_info(url, download=False)
